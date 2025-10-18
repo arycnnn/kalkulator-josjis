@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0d1117, #000);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.calculator {
+  background: rgba(20, 25, 30, 0.85);
+  border-radius: 20px;
+  padding: 20px;
+  width: 340px;
+  box-shadow: 0 0 25px rgba(0, 150, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.display {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: right;
+  overflow: hidden;
+  position: relative;
+}
+
+#preview {
+  font-size: 1rem;
+  color: #7aa0ff;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+  min-height: 20px;
+}
+
+#display {
+  font-size: 2rem;
+  margin-top: 5px;
+  transition: transform 0.25s ease, color 0.3s ease;
+  word-wrap: break-word;
+}
+
+#display.zoom {
+  transform: scale(1.2);
+  color: #6ea8ff;
+}
+
+/* ==============================
+   BUTTON GRID
+   ============================== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 15px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 0 transparent;
+}
+
+/* Tombol operator di kanan */
+button:nth-child(4n),
+#equals,
+#backspace {
+  background: rgba(0, 110, 255, 0.2);
+  color: #9bc7ff;
+}
+
+/* Hover efek */
+button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Efek glow biru saat diklik */
+button:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 15px rgba(0, 150, 255, 0.6);
+  background: rgba(0, 150, 255, 0.25);
+}
